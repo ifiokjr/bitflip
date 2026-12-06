@@ -846,22 +846,23 @@ fn section_flip_state(
 	})
 }
 
-/// Byte-slice view matching the runtime's `SolBytes` ABI for `sol_log_data`.
-#[repr(C)]
-struct SolByteSlice {
-	addr: *const u8,
-	len: u64,
-}
-
-// The workspace denies `unsafe_code`; one raw syscall binding is the deliberate
-// exception that keeps the `logs` feature (and `solana-program-log`) out of
-// the deployed binary.
-#[allow(unsafe_code)]
-unsafe extern "C" {
-	fn sol_log_data(fields: *const SolByteSlice, fields_len: u64);
-}
-
+/// Emit one already-encoded event record through the runtime's `sol_log_data`.
+///
+/// Pina re-exports Pinocchio, whose `syscalls` definitions route through
+/// `solana-define-syscall`. The SBPF v3 toolchain builds with static syscalls,
+/// where a hand-written `extern "C"` binding becomes an unresolved
+/// `sol_log_data` symbol and fails to link. Going through the shared
+/// definition keeps the `logs` feature (and `solana-program-log`) out of the
+/// deployed binary while dispatching the syscall the way the runtime expects.
+#[cfg(any(target_os = "solana", target_arch = "bpf"))]
 fn log_event_data(data: &[u8]) {
+	/// Byte-slice view matching the runtime's `SolBytes` ABI.
+	#[repr(C)]
+	struct SolByteSlice {
+		addr: *const u8,
+		len: u64,
+	}
+
 	let fields = [SolByteSlice {
 		addr: data.as_ptr(),
 		len: data.len() as u64,
@@ -870,9 +871,13 @@ fn log_event_data(data: &[u8]) {
 	// for the duration of the call.
 	#[allow(unsafe_code)]
 	unsafe {
-		sol_log_data(fields.as_ptr(), 1);
+		pinocchio::syscalls::sol_log_data(fields.as_ptr().cast(), 1);
 	}
 }
+
+/// Host builds have no syscall table, and the only caller runs on-chain.
+#[cfg(not(any(target_os = "solana", target_arch = "bpf")))]
+fn log_event_data(_data: &[u8]) {}
 
 fn emit_colour_pixels_flipped(
 	player: Address,

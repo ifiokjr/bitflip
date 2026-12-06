@@ -73,7 +73,9 @@ in
       cargo-deny
       curl
       dprint
-      extra.agave
+      # Agave 4.5 moved cargo-build-sbf out of the release tarball. Pina 0.26
+      # passes `--arch v3` and requires cargo-build-sbf 4.4+, which 4.4.2 ships.
+      extra.agave-4_4
       extra.pina
       extra.sbpf-linker
       extra.solana-verify

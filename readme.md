@@ -6,7 +6,7 @@ The product is one responsive Flutter codebase for Android, iOS, macOS, and the 
 
 ## Architecture
 
-- `bitflip_program` — `no_std` Solana program built on Pina 0.19.0.
+- `bitflip_program` — `no_std` Solana program built on Pina 0.26.0.
 - `bitflip_program/clients/dart` — generated Pina/Codama Dart client.
 - `bitflip_app` — responsive Flutter app and website with an embedded mobile spending wallet, Android Mobile Wallet Adapter funding, and browser Wallet Standard signing.
 - `bitflip_server` — Serverpod 4 backend and generated typed client.

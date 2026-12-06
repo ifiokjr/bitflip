@@ -3722,19 +3722,25 @@ fn independent_sections_process_concurrent_reward_traffic() {
 /// roughly 25k CU above the deterministic cost on a slow machine, so those
 /// ceilings sit above the noisiest run observed anywhere; either way a real regression — which is what these
 /// guard — fails loudly before it reaches a wallet's fee estimate.
+///
+/// Pina 0.26's test driver runs the external Surfpool 1.9 runtime with SBPF v3
+/// metering instead of the old in-process harness, which charges a higher fixed
+/// baseline per instruction. A pina 0.25.1 artifact measured through the same
+/// driver lands within noise of these numbers, so the small ceilings were
+/// recalibrated rather than masking a program regression.
 const COMPUTE_UNIT_BUDGETS: [(&str, u64); 12] = [
 	("flip one pixel", 30_000),
 	("flip one pixel after a missed window", 30_000),
 	("claim a section", 7_000),
 	("claim and fund a section in one transaction", 80_000),
 	("flip sixteen pixels", 35_000),
-	("configure a colour policy", 900),
+	("configure a colour policy", 1_250),
 	("flip sixteen coloured pixels", 35_000),
-	("list a section", 900),
-	("cancel a listing", 850),
-	("purchase a section", 2_500),
-	("withdraw owner fees", 700),
-	("seal a section", 1_200),
+	("list a section", 1_500),
+	("cancel a listing", 1_500),
+	("purchase a section", 3_300),
+	("withdraw owner fees", 1_250),
+	("seal a section", 1_900),
 ];
 
 fn compute_unit_budget(label: &str) -> u64 {
