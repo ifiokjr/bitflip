@@ -29,6 +29,10 @@ const _disableSbpfV0V1V2DeploymentFeature = Address(
   'B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g',
 );
 
+/// SIMD-0449: the trailing account-pointer table that Pina 0.26 entrypoints
+/// read. The runtime writes it only when this feature is active.
+const _simd0449Feature = Address('ptr9umikaeAS7ZBBp2fsfRhie16F1V2jCKA2y6gXNAK');
+
 final _receiptComputeUnits = <int>[];
 
 void main() {
@@ -48,6 +52,7 @@ void main() {
         offline: true,
         blockProductionMode: BlockProductionMode.clock,
         slotTimeMs: 10,
+        enableFeatures: const [_simd0449Feature],
         disableFeatures: const [_disableSbpfV0V1V2DeploymentFeature],
       ),
     );
