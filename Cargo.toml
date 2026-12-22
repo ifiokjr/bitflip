@@ -13,7 +13,7 @@ repository = "https://github.com/ifiokjr/bitflip"
 rust-version = "1.89.0"
 
 [workspace.dependencies]
-pina = { version = "=0.26.1", default-features = false }
+pina = { version = "=0.27.0", default-features = false }
 
 [workspace.lints.rust]
 rust_2021_compatibility = { level = "warn", priority = -1 }
@@ -59,12 +59,13 @@ wildcard_imports = "allow"
 [profile.release]
 codegen-units = 1
 lto = "fat"
-# Size over speed: "z" trims the deployed SBF binary versus the default
-# optimization level. `build:program` passes `--no-size-profile` so pina's
-# CLI leaves this profile untouched; otherwise the CLI would force its own
-# default level. If instruction CU ever regresses past budget, revert this
-# line to the default level first.
+# `build:program` and `test:surfpool` run `pina build --profile compact`, which
+# overrides this profile for SBF: opt-level 3, fat LTO, one codegen unit,
+# panic = "abort", plus LLVM outlining and linker ICF flags. "z" only applies to
+# builds that skip those overrides, including `pina build --verify`, whose
+# artifact therefore differs from the compact one.
 opt-level = "z"
+# Required: the compact profile keeps overflow checks only because of this line.
 overflow-checks = true
 panic = "abort"
 

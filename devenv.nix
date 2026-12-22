@@ -276,9 +276,9 @@ in
     "build:program" = {
       exec = ''
         set -euo pipefail
-        # --no-size-profile: the workspace [profile.release] is the single
-        # source of truth (opt-level "z", fat LTO, overflow checks).
-        pina build --no-size-profile --project "$DEVENV_ROOT/bitflip_program"
+        # test:surfpool must pass the same --profile, so the suite exercises
+        # the code generation that gets deployed.
+        pina build --profile compact --project "$DEVENV_ROOT/bitflip_program"
       '';
       description = "Build the Bitflip Solana program and IDL.";
       binary = "bash";
@@ -528,6 +528,7 @@ in
         set -euo pipefail
         surfpool_sbf_target="$DEVENV_ROOT/target/surfpool-sbf"
         CARGO_TARGET_DIR="$surfpool_sbf_target" pina build \
+          --profile compact \
           --project "$DEVENV_ROOT/bitflip_program" \
           --features sbf-test-authority
         PINA_SBF_ARTIFACT="$surfpool_sbf_target/deploy/bitflip_program.so" \

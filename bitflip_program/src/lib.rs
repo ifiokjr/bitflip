@@ -1374,7 +1374,7 @@ fn split_flip_fee(
 fn assert_bit_mint(bit_mint: &AccountView, token_program: &Address) -> Result<u64, ProgramError> {
 	let mint = bit_mint
 		.as_token_mint_for_program(token_program)
-		.and_then(token::TokenMintRef::assert_no_extensions)
+		.and_then(token::UncheckedTokenMintRef::assert_no_extensions)
 		.map_err(|_| ProgramError::from(BitflipError::InvalidBitMint))?;
 
 	if !mint.is_initialized()
@@ -1397,9 +1397,7 @@ fn bit_token_account_balance(
 ) -> Result<u64, ProgramError> {
 	let token_account = account
 		.as_associated_token_account(owner, bit_mint, token_program)
-		.and_then(|account| {
-			account.assert_extensions_allowed(&[token_2022::state::ExtensionType::ImmutableOwner])
-		})
+		.and_then(token::UncheckedTokenAccountRef::assert_ata_default_extensions)
 		.map_err(|_| ProgramError::from(BitflipError::InvalidBitTokenAccount))?;
 
 	if !token_account.is_initialized()
@@ -1423,9 +1421,12 @@ fn bit_recipient_account_balance(
 	bit_mint: &Address,
 	token_program: &Address,
 ) -> Result<u64, ProgramError> {
+	// A player may enable extensions on their own account. Only the fields
+	// checked below matter for receiving a reward.
 	let token_account = account
 		.as_associated_token_account(owner, bit_mint, token_program)
-		.map_err(|_| ProgramError::from(BitflipError::InvalidBitTokenAccount))?;
+		.map_err(|_| ProgramError::from(BitflipError::InvalidBitTokenAccount))?
+		.allow_any_extensions();
 
 	if !token_account.is_initialized()
 		|| token_account.is_frozen()
@@ -1525,11 +1526,14 @@ fn transfer_bit_reward(
 	)
 	.invoke_signed_with_program(&signers, &token_program)?;
 
+	// Custody validation already applied the extension policy to both accounts.
 	let vault_amount_after = section_vault
 		.as_token_account_for_program(&token_program)?
+		.allow_any_extensions()
 		.amount();
 	let recipient_amount_after = player_bit_account
 		.as_token_account_for_program(&token_program)?
+		.allow_any_extensions()
 		.amount();
 	let vault_debit = before
 		.vault
@@ -1557,11 +1561,15 @@ fn transfer_section_allocation(
 	token_program_account.assert_address(&token_2022::ID)?;
 	let token_program = *token_program_account.address();
 	let reserve_amount_before = {
-		let reserve = bit_reserve.as_token_account_for_program(&token_program)?;
+		let reserve = bit_reserve
+			.as_token_account_for_program(&token_program)?
+			.allow_any_extensions();
 		reserve.amount()
 	};
 	let destination_amount_before = {
-		let destination = section_vault.as_token_account_for_program(&token_program)?;
+		let destination = section_vault
+			.as_token_account_for_program(&token_program)?
+			.allow_any_extensions();
 		destination.amount()
 	};
 	let config_seeds = ConfigState::seeds().with_bump(config_bump);
@@ -1578,11 +1586,15 @@ fn transfer_section_allocation(
 	.invoke_signed_with_program(&signers, &token_program)?;
 
 	let reserve_amount_after = {
-		let reserve = bit_reserve.as_token_account_for_program(&token_program)?;
+		let reserve = bit_reserve
+			.as_token_account_for_program(&token_program)?
+			.allow_any_extensions();
 		reserve.amount()
 	};
 	let destination_amount_after = {
-		let destination = section_vault.as_token_account_for_program(&token_program)?;
+		let destination = section_vault
+			.as_token_account_for_program(&token_program)?
+			.allow_any_extensions();
 		destination.amount()
 	};
 	let reserve_debit = reserve_amount_before

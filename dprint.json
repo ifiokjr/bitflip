@@ -49,7 +49,6 @@
 		"**/pubspec.lock",
 		"**/lib/src/generated/**",
 		"**/.pina-generated.json",
-		"bitflip_program/tests/abi_layout.rs",
 		"**/dist",
 		".devenv/**",
 		"**/fixtures",
