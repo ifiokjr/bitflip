@@ -1,5 +1,5 @@
 {
-	"abiVersion": "0.21",
+	"abiVersion": "0.22",
 	"programId": "5AuNvfV9Xi9gskJpW2qQJndQkFcwbWNV6fjaf2VvuEcM",
 	"versionType": "u8",
 	"contracts": {
@@ -454,7 +454,8 @@
 							},
 							{
 								"name": "config",
-								"writable": true
+								"writable": true,
+								"pda": "config"
 							}
 						]
 					}
@@ -482,7 +483,8 @@
 							},
 							{
 								"name": "config",
-								"writable": true
+								"writable": true,
+								"pda": "config"
 							}
 						]
 					}
@@ -505,7 +507,8 @@
 							},
 							{
 								"name": "config",
-								"writable": true
+								"writable": true,
+								"pda": "config"
 							}
 						]
 					}
@@ -546,7 +549,8 @@
 							},
 							{
 								"name": "config",
-								"writable": true
+								"writable": true,
+								"pda": "config"
 							},
 							{
 								"name": "game",
@@ -600,14 +604,17 @@
 								"signer": true
 							},
 							{
-								"name": "config"
+								"name": "config",
+								"pda": "config"
 							},
 							{
 								"name": "game",
-								"writable": true
+								"writable": true,
+								"pda": "game"
 							},
 							{
-								"name": "previous_section"
+								"name": "previous_section",
+								"pda": "section"
 							},
 							{
 								"name": "section",
@@ -684,14 +691,17 @@
 								"signer": true
 							},
 							{
-								"name": "config"
+								"name": "config",
+								"pda": "config"
 							},
 							{
-								"name": "game"
+								"name": "game",
+								"pda": "game"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							},
 							{
 								"name": "bit_mint"
@@ -741,11 +751,13 @@
 								"signer": true
 							},
 							{
-								"name": "game"
+								"name": "game",
+								"pda": "game"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							}
 						]
 					}
@@ -841,11 +853,13 @@
 								"signer": true
 							},
 							{
-								"name": "game"
+								"name": "game",
+								"pda": "game"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							}
 						]
 					}
@@ -876,11 +890,13 @@
 								"signer": true
 							},
 							{
-								"name": "game"
+								"name": "game",
+								"pda": "game"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							}
 						]
 					}
@@ -920,11 +936,13 @@
 								"writable": true
 							},
 							{
-								"name": "game"
+								"name": "game",
+								"pda": "game"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							},
 							{
 								"name": "system_program",
@@ -955,11 +973,13 @@
 					"process": {
 						"accounts": [
 							{
-								"name": "game"
+								"name": "game",
+								"pda": "game"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							}
 						]
 					}
@@ -982,7 +1002,8 @@
 							},
 							{
 								"name": "config",
-								"writable": true
+								"writable": true,
+								"pda": "config"
 							},
 							{
 								"name": "bit_mint"
@@ -1024,11 +1045,13 @@
 								"signer": true
 							},
 							{
-								"name": "config"
+								"name": "config",
+								"pda": "config"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							},
 							{
 								"name": "bit_mint"
@@ -1084,7 +1107,8 @@
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							}
 						]
 					}
@@ -1152,7 +1176,8 @@
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							}
 						]
 					}
@@ -1183,11 +1208,13 @@
 								"signer": true
 							},
 							{
-								"name": "config"
+								"name": "config",
+								"pda": "config"
 							},
 							{
 								"name": "section",
-								"writable": true
+								"writable": true,
+								"pda": "section"
 							},
 							{
 								"name": "treasury",
